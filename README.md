@@ -50,13 +50,12 @@ testopen-study/
 ├── config/
 │   └── env.json            环境地址映射：{"test": ..., "pre": ...}
 │
-├── data/                   用例数据（users.json / cases.json / login_cases.json）
+├── data/                   用例数据（users.json / cases.json / login_cases.json / downloaded.txt）
 ├── tests/                  全部用例（17 个文件，99 个 item）
 ├── docs/answers/           每日练习与复盘作答，pytest 不扫描
 │
 ├── notes/                  每日学习笔记
 ├── logs/                   运行日志（自动生成，不入库；.gitkeep 占位）
-└── reports/                HTML 报告输出位置
 ```
 
 根目录下另有一批 `day01_variable.py` ~ `day27_echo_test.py` 的早期练习脚本，属于历史遗留（`testpaths` 限定为 `tests`，因此 pytest 不会扫描它们），尚未整理。
@@ -133,8 +132,10 @@ run_tests.bat
 
 用例里通过 `base_url` fixture 取地址，**不要在用例里写死域名**。
 
-> `pre` 是占位地址（假域名），实际不可达。切到 `pre` 时接口类用例会大面积失败，这是预期行为，不是 bug。
-
+> `pre` 是占位地址（假域名），实际不可达。两种入口行为不同：
+>
+> - `run_tests.bat pre` —— 脚本内只跑 `tests\day37_homework.py`，预期 `2 passed, 1 skipped`
+> - 手动 `pytest tests --env pre` —— 全量跑，接口类用例会大面积失败，这是预期行为，不是 bug
 ---
 
 ## 运行产物（均不入库）
