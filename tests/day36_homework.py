@@ -33,7 +33,6 @@ print('isinstance(True, int)是True。isinstance(data["is_vip"],bool)\
 # 数据可以是 2 组不同的请求头场景（比如 "正常 token" 和 "篡改 token 期望 401"）—— 写出你的思路即可，能跑通加分。
 import pytest
 import requests
-from api_client import ApiClient
 
 BASE="http://127.0.0.1:8000"
 

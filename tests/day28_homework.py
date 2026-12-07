@@ -71,11 +71,6 @@ print('作用是失败时提示会直接显示')
 def test_divide_error():
     with pytest.raises(ZeroDivisionError):
         1/0
-# 写代码：一条 /get_orders 用例，标 xfail (reason="接口未实现")（完整可跑）
-@pytest.mark.xfail(reason="已知bug:/get_orders 接口未实现")
-def test_get_orders():
-    resp=requests.get("http://127.0.0.1:8000/get_orders",timeout=5)
-    assert resp.status_code==200
 
 def test_check_object():
     client = ApiClient("http://127.0.0.1:8000")

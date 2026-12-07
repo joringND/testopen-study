@@ -1,6 +1,5 @@
 import json
 import pytest
-from api_client import ApiClient
 #读场景数据（数据驱动）
 with open("data/cases.json","r",encoding="utf-8") as f:
     CASES=json.load(f)

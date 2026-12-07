@@ -1,14 +1,5 @@
 import pytest
 
-
-def assert_structure(data, schema):
-    assert set(data.keys()) == set(schema.keys()), \
-        f"字段不符: 实际={sorted(data.keys())} 期望={sorted(schema.keys())}"
-    for k, t in schema.items():
-        assert isinstance(data[k], t), \
-            f"{k} 类型错: 实际 {type(data[k]).__name__} 期望 {t.__name__}"
-
-
 # ✅ client 从 conftest.py 的 fixture 注入（已含 base_url，懒登录）
 def test_user_structure(client):
     data = client.get_user().json()

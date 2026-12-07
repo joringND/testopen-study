@@ -47,9 +47,6 @@ print('返回命令行传的值字符串：默认 "test"，传 --env pre 就是 
 # 配置是只读的，fixture 该用什么作用域？理由？
 print('session—— 配置整个会话不变，读一次就够；function 会每个用例重复读文件，纯浪费')
 # 写代码：conftest 里注册 --env + env_config fixture（读 env.json 返回地址）    
-import json
-import pytest
-
 def pytest_addoption(parser):
     parser.addoption("--env", action="store", default="test",
                      help="运行环境: test/pre")

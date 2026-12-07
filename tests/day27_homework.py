@@ -29,8 +29,6 @@ def test_a(per_case,per_module):
 def test_b(per_case,per_module):
     pass
 
-from api_client import ApiClient
-
 @pytest.fixture
 def logged_client(client):
     client.login("test", "123")        # setup：用例前登录
@@ -68,7 +66,6 @@ print('scope="module"指定该fixture一个文件只建一次；scope="session"�
 # yield 前和 yield 后的代码分别在什么时候执行？（说一个真实场景）
 print('yield前的代码在用例执行前执行，yield的代码在用例执行后执行，真实场景如：登录——用-清理')
 # 写代码：登录 + 清理的 fixture（完整可跑，yield 前后置）
-from api_client import ApiClient
 @pytest.fixture()
 def log_client(client):
     client.login("test","123")

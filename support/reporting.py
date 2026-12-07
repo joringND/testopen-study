@@ -8,7 +8,7 @@ import os
 import pytest
 from pytest_html import extras
 
-from support.paths import ARTIFACT_DIR, LOG_DIR
+from support.paths import ARTIFACT_DIR
 
 logger = logging.getLogger(__name__)
 

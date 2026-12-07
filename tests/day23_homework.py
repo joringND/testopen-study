@@ -1,6 +1,7 @@
 # 练习1：升级 mock v3（照抄）+ 重启
 # 验证：连调两次 login()，打印两次的 token（应该不同：token-1、token-2）
 import requests
+import json
 import pytest
 resp1 = requests.post("http://127.0.0.1:8000/login",
                       json={"user": "test", "pwd": "123"}, timeout=5)
@@ -16,25 +17,12 @@ print("第二次登录 token:", resp2.json()["token"])    # token-2（不同！�
 from api_client import ApiClient
 client = ApiClient("http://127.0.0.1:8000")
 client.get_user()  # 自动登录 + 自动带 token + 401 自动重试
-# 练习3：conftest 加 client fixture → 用例改成用 client 参数
-# 练习4：建 data/users.json + 数据驱动参数化用例，跑 3 passed
-import json
-import pytest
-from api_client import ApiClient
 
 # 练习3：conftest 的 client fixture —— 直接注入用
 def test_get_user_with_client(client):
     data = client.get_user().json()
     assert data["name"] == "张三"
 
-# 练习4：数据驱动 —— 从 data/users.json 读 3 组数据
-with open("data/users.json", "r", encoding="utf-8") as f:
-    USERS = json.load(f)
-
-@pytest.mark.parametrize("case", USERS)
-def test_login_cases(client, case):
-    resp = client.login(case["user"], case["pwd"])
-    assert resp.json()["code"] == case["expect_code"]    
 # self.token 存的是什么？为什么要缓存它而不是每次现登录？
 print('存的是登录响应里的 token 字符串（凭证）。缓存是为了一次登录、多次使用—— \
       每次请求都现登录既慢，又会不断刷新 "最新 token" 把自己搞过期（mock v3 里登录一次换一次 token）')

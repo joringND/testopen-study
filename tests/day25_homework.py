@@ -1,6 +1,4 @@
-import json
 import pytest
-from api_client import ApiClient
 @pytest.mark.smoke
 def test_login_ok(client):
     resp=client.login("test","123")
