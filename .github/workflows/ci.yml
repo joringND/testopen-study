@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Python 3.9
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+
+      - name: 安装依赖
+        run: pip install -r requirements.txt
+
+      - name: 静态检查 flake8
+        run: |
+          python -m flake8 --select=F \
+            --per-file-ignores="tests/day21_homework.py:F841" \
+            tests support clients conftest.py api_client.py
+
+      - name: 回归测试
+        run: python -m pytest tests -q
