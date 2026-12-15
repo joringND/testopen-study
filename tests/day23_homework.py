@@ -3,20 +3,22 @@
 import requests
 import json
 import pytest
-resp1 = requests.post("http://127.0.0.1:8000/login",
-                      json={"user": "test", "pwd": "123"}, timeout=5)
-print("第一次登录 token:", resp1.json()["token"])    # token-1
+from api_client import ApiClient
+def demo_token_repeat():
+      resp1 = requests.post("http://127.0.0.1:8000/login",
+                        json={"user": "test", "pwd": "123"}, timeout=5)
+      print("第一次登录 token:", resp1.json()["token"])    # token-1
 
-resp2 = requests.post("http://127.0.0.1:8000/login",
-                      json={"user": "test", "pwd": "123"}, timeout=5)
-print("第二次登录 token:", resp2.json()["token"])    # token-2（不同！）
+      resp2 = requests.post("http://127.0.0.1:8000/login",
+                        json={"user": "test", "pwd": "123"}, timeout=5)
+      print("第二次登录 token:", resp2.json()["token"])    # token-2（不同！）
 
 # 练习2：新建 api_client.py（照抄完整版）
 #   跑通：client = ApiClient("http://127.0.0.1:8000") → client.get_user() → 断言 name == "张三"
 #   （不手动 login、不手动 headers——全部自动）
-from api_client import ApiClient
-client = ApiClient("http://127.0.0.1:8000")
-client.get_user()  # 自动登录 + 自动带 token + 401 自动重试
+def demo_api_client():
+      client = ApiClient("http://127.0.0.1:8000")
+      client.get_user()  # 自动登录 + 自动带 token + 401 自动重试
 
 # 练习3：conftest 的 client fixture —— 直接注入用
 def test_get_user_with_client(client):
