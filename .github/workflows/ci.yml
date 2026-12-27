@@ -33,7 +33,7 @@ jobs:
           python mock_server.py > mock_server.log 2>&1 &
           echo "mock pid: $!"
           for i in $(seq 1 20); do
-            code=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8000/status/200)
+            code=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8000/status/200 || true)
             if [ "$code" = "200" ]; then
               echo "mock 就绪（第 $i 次探测，HTTP $code）"
               exit 0
