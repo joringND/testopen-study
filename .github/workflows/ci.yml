@@ -28,5 +28,25 @@ jobs:
             --per-file-ignores="tests/day21_homework.py:F841" \
             tests support clients conftest.py api_client.py
 
+      - name: 启动 mock 并等待就绪
+        run: |
+          python mock_server.py > mock_server.log 2>&1 &
+          echo "mock pid: $!"
+          for i in $(seq 1 20); do
+            code=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8000/status/200)
+            if [ "$code" = "200" ]; then
+              echo "mock 就绪（第 $i 次探测，HTTP $code）"
+              exit 0
+            fi
+            sleep 0.5
+          done
+          echo "mock 启动超时，最后 30 行服务日志："
+          tail -n 30 mock_server.log
+          exit 1
+
       - name: 回归测试
         run: python -m pytest tests -q
+
+      - name: 清理后台 mock
+        if: always()
+        run: pkill -f "python mock_server.py" || true
